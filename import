@@ -1,0 +1,252 @@
+const readline = require('readline');
+
+class TaskNode {
+    constructor(title) {
+        this.title = title;
+        this.next = null;
+    }
+}
+
+class ToDoList {
+    constructor() {
+        this.head = null;
+    }
+
+    addTask(title) {
+        const newNode = new TaskNode(title);
+        if (!this.head) {
+            this.head = newNode;
+        } else {
+            let current = this.head;
+            while (current.next) {
+                current = current.next;
+            }
+            current.next = newNode;
+        }
+        console.log(`Task added: ${title}`);
+    }
+
+    deleteTask(title) {
+        if (!this.head) {
+            console.log("Task list is empty.");
+            return;
+        }
+
+        if (this.head.title === title) {
+            this.head = this.head.next;
+            console.log(`Task deleted: ${title}`);
+            return;
+        }
+
+        let current = this.head;
+        while (current.next && current.next.title !== title) {
+            current = current.next;
+        }
+
+        if (!current.next) {
+            console.log(`Task not found: ${title}`);
+        } else {
+            current.next = current.next.next;
+            console.log(`Task deleted: ${title}`);
+        }
+    }
+
+    printTasks() {
+        if (!this.head) {
+            console.log("No tasks in the list.");
+            return;
+        }
+
+        console.log("Your Tasks:");
+        let current = this.head;
+        while (current) {
+            console.log(`- ${current.title}`);
+            current = current.next;
+        }
+    }
+
+    contains(title) {
+        let current = this.head;
+        while (current) {
+            if (current.title === title) {
+                return true;
+            }
+            current = current.next;
+        }
+        return false;
+    }
+}
+
+// Command-line interface
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+const todo = new ToDoList();
+
+function showMenu() {
+    console.log(`
+1. Add task
+2. Delete task
+3. View all tasks
+4. Search task
+5. Exit`);
+    rl.question('Enter your choice: ', (choice) => {
+        switch (choice.trim()) {
+            case '1':
+                rl.question('Enter task title: ', (title) => {
+                    todo.addTask(title);
+                    showMenu();
+                });
+                break;
+            case '2':
+                rl.question('Enter task title to delete: ', (title) => {
+                    todo.deleteTask(title);
+                    showMenu();
+                });
+                break;
+            case '3':
+                todo.printTasks();
+                showMenu();
+                break;
+            case '4':
+                rl.question('Enter task title to search: ', (title) => {
+                    const found = todo.contains(title);
+                    console.log(found ? `Task found: ${title}` : `Task not found: ${title}`);
+                    showMenu();
+                });
+                break;
+            case '5':
+                console.log('Exiting the To-Do List app.');
+                rl.close();
+                break;
+            default:
+                console.log('Invalid choice. Try again.');
+                showMenu();
+                break;
+        }
+    });
+}
+
+showMenu();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
